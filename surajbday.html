@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Suraj!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+      overflow-x: hidden;
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 4em;
+      margin-top: 1em;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 20px #ff6ec4; }
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.2);
+      margin: 2em auto;
+      padding: 1.5em;
+      border-radius: 15px;
+      width: 80%;
+      max-width: 600px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .msg {
+      font-size: 1.5em;
+      line-height: 1.6;
+    }
+    .footer {
+      margin-top: 2em;
+      font-size: 1.2em;
+      color: #fff;
+    }
+    #countdown {
+      font-size: 2em;
+      margin-top: 1em;
+    }
+    audio {
+      display: none;
+    }
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      z-index: -1;
+      animation: moveStars 60s linear infinite;
+    }
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: 10000px 10000px; }
+    }
+    form {
+      margin-top: 2em;
+    }
+    input, textarea {
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 400px;
+      margin: 0.5em auto;
+      display: block;
+      font-size: 1em;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff6ec4;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #ff3e9d;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>🎂 Happy 23rd Birthday Suraj! 🎉</h1>
+  <div id="countdown"></div>
+
+  <div class="card">
+    <div class="msg">
+      Jug Jug Jiyo Lala! 💫<br />
+      Party kab dega? 🕺<br />
+      Happy Birthday to u baby! 💖<br />
+      Ayush ki taraf se full love & blessings! 🎁
+    </div>
+  </div>
+
+  <form>
+    <h2>🎈 Send Your Birthday Wish to Suraj</h2>
+    <input type="text" placeholder="Your Name" required />
+    <textarea rows="4" placeholder="Your Message..." required></textarea>
+    <button type="submit">Send Wish</button>
+  </form>
+
+  <div class="footer">
+    Made with ❤️ by Ayush
+  </div>
+
+  <script>
+    const birthday = new Date("October 28, 2025 00:00:00").getTime();
+    const countdown = document.getElementById("countdown");
+
+    const x = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = birthday - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdown.innerHTML = `⏳ Birthday Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+      if (distance < 0) {
+        clearInterval(x);
+        countdown.innerHTML = "🎉 It's Party Time, Suraj! 🎉";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
